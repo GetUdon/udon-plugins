@@ -1,0 +1,33 @@
+{
+  "manifest": {
+    "apiVersion": 1,
+    "id": "dev.getudon.starter",
+    "name": "Server Note",
+    "description": "Put a short reminder on a page in the dashboard.",
+    "author": "Udon",
+    "version": "1.0.0",
+    "license": "Proprietary",
+    "repository": "https://udon.sh/plugins/starter.json",
+    "icon": "note",
+    "requiresUdon": { "minimum": "0.64.0" },
+    "dependencies": {},
+    "capabilities": ["ui.page"],
+    "entryPoints": [
+      {
+        "kind": "page",
+        "id": "note",
+        "title": "Server Note",
+        "description": "Show the reminder saved in plugin settings."
+      }
+    ],
+    "configuration": [
+      {
+        "key": "text",
+        "label": "Reminder",
+        "required": true,
+        "defaultValue": "Check the backup on Friday."
+      }
+    ]
+  },
+  "source": "function handle({ operation, configuration }) {\n  if (operation === 'check') return { ok: Boolean(configuration.text) }\n  return { rows: [{ label: 'Reminder', value: configuration.text }] }\n}"
+}

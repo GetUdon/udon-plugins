@@ -1,0 +1,47 @@
+{
+  "manifest": {
+    "apiVersion": 1,
+    "id": "dev.getudon.headroom",
+    "name": "Memory Headroom",
+    "description": "Show available memory on the Mac and flag when it falls below a threshold.",
+    "author": "Udon",
+    "version": "1.0.0",
+    "license": "Proprietary",
+    "repository": "https://udon.sh/plugins/headroom.json",
+    "icon": "memorychip",
+    "requiresUdon": {
+      "minimum": "0.64.0"
+    },
+    "dependencies": {},
+    "capabilities": ["ui.page", "ui.widget", "ai.tool", "server.metrics"],
+    "entryPoints": [
+      {
+        "kind": "page",
+        "id": "overview",
+        "title": "Memory Headroom",
+        "description": "See available memory and compare it with your configured minimum."
+      },
+      {
+        "kind": "widget",
+        "id": "status",
+        "title": "Memory Headroom",
+        "description": "Show available memory and its threshold status on the dashboard."
+      },
+      {
+        "kind": "tool",
+        "id": "measure",
+        "title": "Measure Memory Headroom",
+        "description": "Read the Mac’s available memory in bytes and percent, and compare it with the configured minimum. Takes no input."
+      }
+    ],
+    "configuration": [
+      {
+        "key": "minimum-free-percent",
+        "label": "Minimum available memory (%)",
+        "required": true,
+        "defaultValue": "20"
+      }
+    ]
+  },
+  "source": "const gibibyte = 1024 ** 3\n\nfunction minimumPercent(configuration) {\n  const setting = configuration?.['minimum-free-percent']\n  if (typeof setting !== 'string') return null\n\n  const minimum = Number(setting)\n  return Number.isInteger(minimum) && minimum >= 1 && minimum <= 100 && String(minimum) === setting\n    ? minimum\n    : null\n}\n\nfunction measureMemory(metrics, minimumFreePercent) {\n  const { memoryUsed, memoryTotal } = metrics ?? {}\n  if (!Number.isSafeInteger(memoryTotal) || memoryTotal <= 0 ||\n      !Number.isSafeInteger(memoryUsed) || memoryUsed < 0 || memoryUsed > memoryTotal) {\n    return null\n  }\n\n  const availableBytes = memoryTotal - memoryUsed\n  const availablePercent = Math.floor(availableBytes / memoryTotal * 1000) / 10\n  return {\n    availableBytes,\n    availablePercent,\n    minimumFreePercent,\n    belowMinimum: availablePercent < minimumFreePercent,\n  }\n}\n\nfunction handle({ operation, entry, configuration, metrics }) {\n  const minimum = minimumPercent(configuration)\n  if (operation === 'check') {\n    if (minimum === null) return { ok: false }\n    const example = measureMemory({ memoryUsed: 6 * gibibyte, memoryTotal: 8 * gibibyte }, minimum)\n    return {\n      ok: example.availableBytes === 2 * gibibyte &&\n        example.availablePercent === 25 &&\n        example.belowMinimum === (minimum > 25),\n    }\n  }\n\n  const isPage = operation === 'page' && entry === 'overview'\n  const isWidget = operation === 'widget' && entry === 'status'\n  const isTool = operation === 'tool' && entry === 'measure'\n  if (!isPage && !isWidget && !isTool) return { error: 'This entry point is unavailable.' }\n  if (minimum === null) return { error: 'Set the minimum available memory to a whole percentage from 1 to 100.' }\n\n  const measurement = measureMemory(metrics, minimum)\n  if (isTool) return measurement ?? { error: 'Memory metrics are unavailable.' }\n  if (!measurement) return { rows: [{ label: 'Available memory', value: 'Unavailable' }] }\n\n  const { availableBytes, availablePercent, belowMinimum } = measurement\n  const rows = [\n    {\n      label: 'Available memory',\n      value: availablePercent.toFixed(1) + '% (' + (availableBytes / gibibyte).toFixed(1) + ' GiB)',\n    },\n    { label: 'Status', value: belowMinimum ? 'Below minimum' : 'At or above minimum' },\n  ]\n  if (isPage) rows.push({ label: 'Configured minimum', value: String(minimum) + '%' })\n  return { rows }\n}\n"
+}

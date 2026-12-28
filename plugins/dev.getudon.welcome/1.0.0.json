@@ -1,0 +1,33 @@
+{
+  "manifest": {
+    "apiVersion": 1,
+    "id": "dev.getudon.welcome",
+    "name": "Web Server Example",
+    "description": "Add an Nginx welcome page to the App Store. Install it separately to check whether your browser can reach a container on your Mac.",
+    "author": "Udon",
+    "version": "1.0.0",
+    "license": "Proprietary",
+    "repository": "https://udon.sh/plugins/welcome.json",
+    "icon": "package",
+    "requiresUdon": { "minimum": "0.64.0" },
+    "dependencies": {},
+    "capabilities": ["catalog.template"],
+    "entryPoints": [
+      {
+        "kind": "template",
+        "id": "welcome",
+        "title": "Nginx Welcome",
+        "description": "Serve the Nginx welcome page on port 18081. The page has no sign-in. Remove the container after testing.",
+        "template": {
+          "image": "docker.io/library/nginx:alpine",
+          "command": ["nginx", "-g", "daemon off;"],
+          "ports": [
+            { "container": 80, "host": 18081, "proto": "tcp", "label": "Web" }
+          ]
+        }
+      }
+    ],
+    "configuration": []
+  },
+  "source": "function handle({ operation }) { return { ok: operation === 'check' } }"
+}
