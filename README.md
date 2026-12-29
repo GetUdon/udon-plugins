@@ -1,75 +1,177 @@
 # Udon plugins
 
-The plugin registry for [Udon](https://udon.sh): `registry.json` and one package per
-released plugin version. Each package is a JSON file with a `manifest` and the
-JavaScript `source` that runs on your Mac.
+The plugin registry for [Udon](https://udon.sh). It lists publishers, their signing keys,
+plugins, releases and revocations. Publishers host their own `.udonplugin` bundles; each
+release file here pins one bundle by size and SHA-256 and carries the publisher's signature
+over it.
+
+On every merge to `main`, CI builds `index.json` from this tree, signs it with the Udon
+registry key and uploads it to `license.udon.sh`. Each Udon fetches the index every hour and
+when you open the plugin browser, and installs a registry plugin only when the bundle it
+downloads matches a release in a signed index.
 
 Developer guide: <https://udon.sh/docs/plugins>
-
-## Install a plugin
-
-1. Find the plugin in `registry.json` and copy its `installUrl`.
-2. On the dashboard, sign in as an admin and open Settings > Plugins. Paste the link
-   into Repository URL and select Review Package.
-3. Read the source, capabilities, version and settings. If you trust the code, tick
-   the checkbox and select Install Plugin.
-
-The `#sha256=` part of the link is a fingerprint of the exact file bytes. Udon
-downloads the file without it and stops the review if a single byte differs, so
-you install the exact file this repository published. The fingerprint does not tell you
-who wrote the code or whether it is safe. Install only code you trust to access
-your server and data.
-
-Each package declares its own license in the `license` field of its manifest.
 
 ## Layout
 
 ```
-registry.json                  every listed plugin and its install link (schemaVersion 1)
-plugins/<id>/<version>.json    one package per released version
-scripts/validate.mjs           the checks CI runs on every pull request
+publishers/<id>.json                    a publisher and its signing keys
+plugins/<id>/plugin.json                a plugin: its publisher, name, summary and homepage
+plugins/<id>/releases/<version>.json    one released version
+revoked.json                            revoked releases, publishers and keys
+scripts/                                the checks CI runs, and the index build
 ```
 
-A version file never changes after it is merged, so its install link keeps working.
-Each item in `registry.json` has `category`, `package` (the path relative to this
-repository), `guide` (an absolute link to the plugin's guide), `manifest` (identical
-to the package's manifest), `sha256` (of the file bytes) and `installUrl`:
+`publishers/<id>.json`:
 
+```json
+{
+  "id": "example",
+  "name": "Example Ltd",
+  "verified": false,
+  "keys": [{ "key": "ed25519:...", "added": "2026-12-29" }],
+  "contact": "plugins@example.com"
+}
 ```
-https://raw.githubusercontent.com/GetUdon/udon-plugins/main/plugins/<id>/<version>.json#sha256=<sha256>
+
+The `id` is the `publisher` field of your `udon-plugin.json`. The `contact` stays in this
+repository; the index leaves it out.
+
+`plugins/<id>/plugin.json`:
+
+```json
+{
+  "id": "com.example.backup",
+  "publisher": "example",
+  "name": "Backup",
+  "summary": "Back up volumes to an S3 bucket every night.",
+  "homepage": "https://example.com/backup"
+}
 ```
 
-## Submit a plugin or a new version
+`plugins/<id>/releases/<version>.json`:
 
-Open a pull request that:
+```json
+{
+  "version": "1.0.0",
+  "url": "https://github.com/example/backup/releases/download/v1.0.0/com.example.backup-1.0.0.udonplugin",
+  "size": 48213,
+  "digest": "sha256:...",
+  "published": "2026-12-29T12:00:00Z",
+  "attestation": { "statement": { "...": "..." }, "sig": "..." },
+  "permissions": { "required": ["net:outbound"], "network": ["s3.amazonaws.com"] },
+  "requirements": { "udon": ">=1.9.0" }
+}
+```
 
-- adds `plugins/<id>/<version>.json`, where `<id>` and `<version>` match the manifest,
-- adds or updates the plugin's item in `registry.json`, with `sha256` from
-  `shasum -a 256 plugins/<id>/<version>.json` and the matching `installUrl`.
+`attestation` is the content of the `<bundle>.sig.json` file `udon-plugin sign` writes.
+`permissions` and `requirements` are copied from the bundle's `udon-plugin.json`, or `{}` when
+it has none. Udon shows them on the consent screen before it downloads the bundle, so CI
+checks that they match the bundle exactly.
 
-A new version is a new file with a higher `version` and the same plugin ID. Never
-edit or delete a published version; the validator fails the pull request if you do.
+## Register as a publisher
 
-In the description, give the category, a guide link, the license, the supported
-Udon range, where the source lives and how you tested it. Reviewers read the source,
-check that the capabilities match what the plugin does, install the package, update
-it from the previous version, exercise each entry point and test removal before
-merging.
+1. Make a signing key with `udon-plugin keys new`. It prints the key id: `ed25519:`
+   followed by the public key. Keep the private key on your own machine or in a CI secret.
+   Anyone who holds it can publish releases under your name.
+2. Open a pull request that adds `publishers/<id>.json` with that key id, today's date in
+   `added`, `"verified": false` and a way to reach you.
+3. A maintainer contacts you through `contact` to confirm the key is yours before merging.
 
-## Run the validator
+To add a key, append it to `keys` in a pull request. Never remove or edit a key; revoke it
+instead (see Revocation).
 
-With Node.js 20 or later, from the repository root:
+## Submit a release
+
+1. Build and sign the bundle with `udon-plugin pack`, then `udon-plugin sign`. You get
+   `<id>-<version>.udonplugin` and `<id>-<version>.udonplugin.sig.json`.
+2. Upload the bundle to a stable HTTPS link, such as a GitHub release asset. Never replace the
+   file behind that link; a changed byte fails every install.
+3. Open a pull request that adds `plugins/<id>/releases/<version>.json`, and
+   `plugins/<id>/plugin.json` for a plugin's first release. Get `size` with `wc -c` and
+   `digest` with `shasum -a 256` (prefix it with `sha256:`).
+
+In the pull request description, say what the plugin does, where its source lives and how
+you tested it.
+
+## Review
+
+CI runs on every pull request:
+
+- `scripts/verify.mjs` downloads each new bundle, checks its size, SHA-256 and manifest (id,
+  version, publisher, permissions, requirements) against the release file, and checks the
+  signature with a key listed for the plugin's publisher. A key that is not listed, or is
+  revoked, fails.
+- `scripts/immutability.mjs` fails if the pull request changes or deletes anything already
+  published (see Rules).
+- The code audit and a boot test in a fake Udon host will run once `@getudon/plugin` is on
+  npm. Until then CI logs that it skipped them.
+
+A maintainer then reads the code, checks that the permissions and network hosts match what
+the plugin does, installs it on a test Mac, opens each page, widget and command, updates it
+from the previous release and uninstalls it. Every release goes through this review, from
+verified and unverified publishers alike. Merging publishes the release within minutes.
+
+## What verified means
+
+A publisher marked `verified` has shown the Udon team who they are, through a domain or
+company they control and a contact that answered, and that they hold the keys listed for
+them. The dashboard marks their plugins as from a verified publisher.
+
+Verified is about identity. It does not mean Udon wrote the plugin or vouches for it beyond
+the review above. Read the permissions on the consent screen before you install.
+
+## Rules
+
+A published release file never changes and never disappears, so its digest keeps naming the
+same bundle. A published key stays listed. A plugin keeps its id and publisher. Only the
+publisher's keys can sign a plugin's releases, so nobody else can ship an update to it.
+
+You can add releases, plugins, publishers, keys and revocations, and edit names, summaries,
+homepages and contacts.
+
+## Revocation
+
+To pull a release, a publisher or a key, add it to `revoked.json` with a short reason:
+
+```json
+{
+  "releases": [{ "id": "com.example.backup", "version": "1.0.0", "reason": "Deletes the wrong folder." }],
+  "publishers": [],
+  "keys": [{ "key": "ed25519:...", "reason": "The key leaked." }]
+}
+```
+
+Within about an hour of the merge, every Udon with that plugin installed stops it, marks it
+revoked and tells the admin. It stays stopped until it is updated to a release that is not
+revoked, or uninstalled. Revoking a key revokes every release it signed. Revocations are
+permanent; CI fails a pull request that removes one.
+
+If you lose a key or it leaks, open a pull request that revokes it and adds a new one, then
+sign your next release with the new key.
+
+## Run the checks locally
+
+With Node.js 24 or later, from the repository root:
 
 ```sh
-node scripts/validate.mjs
-```
-
-To also check that no published version changed, compare with the base branch:
-
-```sh
+node scripts/verify.mjs                       # every release, downloading each bundle
+node scripts/verify.mjs --changed-since origin/main
+node scripts/verify.mjs --bundles ./dist      # read bundles from a folder instead
 git fetch origin main
-GITHUB_BASE_REF=main node scripts/validate.mjs
+node scripts/immutability.mjs origin/main
 ```
 
-It applies the package rules Udon checks during review (plugin API 1) and prints
-one line per problem.
+## The registry key
+
+`scripts/build-index.mjs` signs the index with the Ed25519 private key in the
+`REGISTRY_SIGNING_KEY` secret of the `registry` environment, and `scripts/upload-index.mjs`
+sends it with the `REGISTRY_UPLOAD_TOKEN` secret. Udon accepts an index only when its key id is
+built into the daemon, and the backend checks its own copy of the key list before it stores an
+upload. The serial is the commit count times 1000 plus the days since the last commit, so
+every merge raises it, a re-run of an older commit cannot replace a newer index, and the daily
+rebuild re-signs the index before its 30-day expiry.
+
+To rotate the key, ship an Udon release that trusts both the old and the new key id, add the
+new one to the backend's key list, switch the secret, then drop the old key from both once
+Macs have updated.
