@@ -88,8 +88,9 @@ instead (see Revocation).
 2. Upload the bundle to a stable HTTPS link, such as a GitHub release asset. Never replace the
    file behind that link; a changed byte fails every install.
 3. Open a pull request that adds `plugins/<id>/releases/<version>.json`, and
-   `plugins/<id>/plugin.json` for a plugin's first release. Get `size` with `wc -c` and
-   `digest` with `shasum -a 256` (prefix it with `sha256:`).
+   `plugins/<id>/plugin.json` for a plugin's first release. `udon-plugin publish --url <link>`
+   prints the release file from the signed bundle; with `--open --registry <clone>` it commits
+   it on a branch and opens the pull request.
 
 In the pull request description, say what the plugin does, where its source lives and how
 you tested it.
