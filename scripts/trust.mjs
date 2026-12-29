@@ -44,11 +44,29 @@ export function fromBase64url(text, length) {
   return bytes
 }
 
-/** The public key of a key id such as `ed25519:<base64url>`, or null when it is malformed. */
+// The eight small-order points of Ed25519, as y with the sign bit cleared, in every spelling
+// that decodes (y and y + p). Verifiers accept such a key, and the identity key verifies any
+// message with R = identity and S = 0, so none is a key id. udond, the SDK and the backend
+// refuse the same list.
+const SMALL_ORDER = new Set([
+  '0000000000000000000000000000000000000000000000000000000000000000',
+  '0100000000000000000000000000000000000000000000000000000000000000',
+  '26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05',
+  'c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a',
+  'ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f',
+  'edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f',
+  'eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f',
+])
+
+/** The public key of a key id such as `ed25519:<base64url>`, or null when it is malformed or a small-order point. */
 export function publicKey(keyId) {
   if (typeof keyId !== 'string' || !keyId.startsWith('ed25519:')) return null
   const x = keyId.slice('ed25519:'.length)
-  if (!fromBase64url(x, 32)) return null
+  const raw = fromBase64url(x, 32)
+  if (!raw) return null
+  const y = Buffer.from(raw)
+  y[31] &= 0x7f
+  if (SMALL_ORDER.has(y.toString('hex'))) return null
   return createPublicKey({ key: { kty: 'OKP', crv: 'Ed25519', x }, format: 'jwk' })
 }
 
@@ -78,6 +96,13 @@ export const isVersion = (s) => typeof s === 'string' && bytes(s) <= 64 && /^(0|
 export const isPluginId = (s) =>
   typeof s === 'string' && bytes(s) <= 253 && !s.startsWith('sh.udon.') &&
   s.split('.').length >= 3 && s.split('.').every((l) => /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(l))
+// A plugin id prefix a publisher owns: two or more labels, outside sh.udon. dev.getudon belongs to
+// the getudon publisher.
+export const isNamespace = (s) =>
+  typeof s === 'string' && bytes(s) <= 200 && s !== 'sh.udon' && !s.startsWith('sh.udon.') &&
+  s.split('.').length >= 2 && s.split('.').every((l) => /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(l))
+export const inNamespace = (id, namespace) => id === namespace || id.startsWith(`${namespace}.`)
+export const RESERVED = { 'dev.getudon': 'getudon' }
 const isText = (s, limit) => typeof s === 'string' && bytes(s) <= limit && s.trim() !== '' && !hidden.test(s)
 const isHttps = (s) => {
   if (typeof s !== 'string' || bytes(s) > 2048 || hidden.test(s) || /\s/.test(s)) return false
@@ -157,13 +182,15 @@ const isDir = (root, rel) => lstatSync(join(root, rel)).isDirectory()
 export function loadTree(root, report) {
   const publishers = new Map()
   const keyOwner = new Map()
+  const namespaceOwner = new Map()
   for (const file of entries(root, 'publishers')) {
     const rel = `publishers/${file}`
     if (!file.endsWith('.json') || !isFile(root, rel)) { report(rel, 'name each publisher <id>.json and commit it as a regular file'); continue }
     const p = readJSON(root, rel, report)
     if (p === undefined) continue
     if (!isObject(p)) { report(rel, 'must be an object'); continue }
-    if (!onlyFields(rel, p, ['id', 'name', 'verified', 'keys', 'contact'], ['id', 'name', 'verified', 'keys', 'contact'], report)) continue
+    const fields = ['id', 'name', 'verified', 'namespaces', 'keys', 'contact']
+    if (!onlyFields(rel, p, fields, fields, report)) continue
     let ok = true
     const fail = (message) => { report(rel, message); ok = false }
     if (!isSlug(p.id)) fail('use a lowercase slug of up to 63 characters as the id')
@@ -171,6 +198,14 @@ export function loadTree(root, report) {
     if (!isText(p.name, 128)) fail('set name to nonblank text within 128 bytes')
     if (typeof p.verified !== 'boolean') fail('verified must be true or false')
     if (!isText(p.contact, 256)) fail('set contact to an email address or link within 256 bytes')
+    if (!Array.isArray(p.namespaces) || p.namespaces.length === 0 || !p.namespaces.every(isNamespace))
+      fail('list the reverse-DNS prefixes your plugin ids start with in namespaces, such as com.example, outside sh.udon')
+    else for (const namespace of p.namespaces) {
+      const reserved = Object.entries(RESERVED).find(([prefix]) => inNamespace(namespace, prefix) || inNamespace(prefix, namespace))
+      if (reserved && reserved[1] !== p.id) fail(`${namespace} belongs to the ${reserved[1]} publisher`)
+      for (const [other, owner] of namespaceOwner)
+        if (owner !== p.id && (inNamespace(namespace, other) || inNamespace(other, namespace))) fail(`${namespace} overlaps ${other}, which ${owner} owns`)
+    }
     if (!Array.isArray(p.keys) || p.keys.length === 0) fail('list at least one key')
     else for (const [i, k] of p.keys.entries()) {
       const at = `${rel} keys[${i}]`
@@ -180,7 +215,10 @@ export function loadTree(root, report) {
       if (keyOwner.has(k.key)) { report(at, `${k.key} is already listed by ${keyOwner.get(k.key)}`); ok = false }
       keyOwner.set(k.key, p.id)
     }
-    if (ok) publishers.set(p.id, p)
+    if (ok) {
+      publishers.set(p.id, p)
+      for (const namespace of p.namespaces) namespaceOwner.set(namespace, p.id)
+    }
   }
 
   const plugins = new Map()
@@ -199,6 +237,8 @@ export function loadTree(root, report) {
     const fail = (message) => { report(rel, message); ok = false }
     if (p.id !== id) fail(`the folder is ${id} but the id is ${p.id}`)
     if (!publishers.has(p.publisher)) fail(`publisher ${p.publisher} has no valid file in publishers/`)
+    else if (!publishers.get(p.publisher).namespaces.some((namespace) => inNamespace(id, namespace)))
+      fail(`${id} is outside the namespaces of ${p.publisher} (${publishers.get(p.publisher).namespaces.join(', ')}); add a namespace to publishers/${p.publisher}.json or pick another id`)
     if (!isText(p.name, 128)) fail('set name to nonblank text within 128 bytes')
     if (!isText(p.summary, 512)) fail('set summary to nonblank text within 512 bytes')
     if ('homepage' in p && !isHttps(p.homepage)) fail('use an https:// link without credentials for homepage')

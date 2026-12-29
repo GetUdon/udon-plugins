@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Fails when a pull request changes what is already published. Compared with the merge base
 // of <base-ref>: a release file may not change or disappear, a publisher may not lose or alter
-// a key, a plugin may not change its id or publisher, and revoked.json may only grow. New
+// a key or lose a namespace, a plugin may not change its id or publisher, and revoked.json may only grow. New
 // files, new keys, new revocations and edits to publisher and plugin names, summaries, links
 // and contacts pass. Node 24, no dependencies.
 //
@@ -66,6 +66,9 @@ for (const path of published) {
         report(path, `${key.key} (added ${key.added}) was removed or changed; keys stay listed, revoke them in revoked.json instead`)
     for (const key of Array.isArray(cur.keys) ? cur.keys : [])
       if (!old.keys?.some((k) => k.key === key.key)) console.log(`note: ${path}: adds key ${key.key}; confirm it with the publisher before merging`)
+    for (const namespace of Array.isArray(old.namespaces) ? old.namespaces : [])
+      if (!(Array.isArray(cur.namespaces) && cur.namespaces.includes(namespace)))
+        report(path, `the namespace ${namespace} was removed; a publisher keeps its namespaces`)
     if (cur.verified !== old.verified) console.log(`note: ${path}: verified changes from ${old.verified} to ${cur.verified}`)
   } else if (path === 'revoked.json') {
     if (current === undefined) { report(path, 'do not delete revoked.json'); continue }

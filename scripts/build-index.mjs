@@ -8,12 +8,12 @@
 // REGISTRY_SIGNING_KEY is the registry's Ed25519 private key as PKCS #8 PEM. Its key id must be
 // in udond's productionRegistryKeys, or udond refuses the index.
 //
-// serial = commits on HEAD * 1000 + whole days since the HEAD commit (at most 999). A merge
-// always raises it, so a re-run of an older commit's job cannot replace a newer index, and the
-// daily rebuild of an unchanged tree still raises it, so the index is re-signed before it
-// expires 30 days after issue.
+// serial = the issue time in whole seconds since the Unix epoch, so every build raises it
+// whatever happened to the git history (a force-push lowers a commit count; Udon would refuse
+// every later index as a rollback). The daily rebuild raises it too, re-signing the index before
+// it expires 30 days after issue. The workflow always builds the tip of main, so a re-run of an
+// older job cannot sign an older tree with a newer serial.
 
-import { execFileSync } from 'node:child_process'
 import { createPrivateKey, sign } from 'node:crypto'
 import { writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -52,20 +52,17 @@ if (problems.length) {
   process.exit(1)
 }
 
-const git = (...args) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim()
 const now = new Date(Math.floor(Date.now() / 1000) * 1000)
-const commits = Number(git('rev-list', '--count', 'HEAD'))
-const age = Math.min(999, Math.max(0, Math.floor((now - Number(git('log', '-1', '--format=%ct')) * 1000) / DAY)))
 const stamp = (date) => date.toISOString().replace('.000Z', 'Z')
 const byId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
 
 const index = {
   v: 1,
   kind: 'udon-plugin-index',
-  serial: commits * 1000 + age,
+  serial: now.getTime() / 1000,
   issued: stamp(now),
   expires: stamp(new Date(now.getTime() + 30 * DAY)),
-  publishers: [...tree.publishers.values()].sort(byId).map(({ id, name, verified, keys }) => ({ id, name, verified, keys })),
+  publishers: [...tree.publishers.values()].sort(byId).map(({ id, name, verified, namespaces, keys }) => ({ id, name, verified, namespaces, keys })),
   plugins: [...tree.plugins.values()].map(({ plugin, releases }) => ({
     ...plugin,
     releases: releases.map(({ release }) => release),

@@ -35,8 +35,8 @@ const response = await fetch(url, {
   signal: AbortSignal.timeout(60_000),
 })
 const text = await response.text()
-// The backend keeps the highest serial and answers 409 to one that is not above it: a rebuild
-// on the same day as the last one, or a re-run of an older commit. Nothing to replace then.
+// The backend keeps the highest serial and answers 409 to one that is not above it, such as a
+// build that finished after a newer one. Nothing to replace then.
 if (response.status === 409 && text.includes('"stale_serial"')) {
   console.log(`OK: the backend already holds this serial or a newer one (${text.slice(0, 200)}); nothing to upload.`)
   process.exit(0)

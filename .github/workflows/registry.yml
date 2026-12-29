@@ -57,11 +57,15 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
-          fetch-depth: 0 # the serial counts commits
+          # The tip of main, not the commit that started the run: the serial is the build time,
+          # so a re-run of an older run must still sign the newest tree and its revocations.
+          ref: main
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 24
+      - name: Test the scripts
+        run: node --test scripts/
       - name: Build and sign the index
         run: node scripts/build-index.mjs
         env:

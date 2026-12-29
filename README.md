@@ -29,6 +29,7 @@ scripts/                                the checks CI runs, and the index build
   "id": "example",
   "name": "Example Ltd",
   "verified": false,
+  "namespaces": ["com.example"],
   "keys": [{ "key": "ed25519:...", "added": "2026-12-29" }],
   "contact": "plugins@example.com"
 }
@@ -36,6 +37,13 @@ scripts/                                the checks CI runs, and the index build
 
 The `id` is the `publisher` field of your `udon-plugin.json`. The `contact` stays in this
 repository; the index leaves it out.
+
+`namespaces` lists the reverse-DNS prefixes your plugin ids start with: with `com.example`,
+you can publish `com.example.backup` but not `com.other.backup`. Use a domain you control. CI
+refuses a plugin id outside its publisher's namespaces, any id under `sh.udon`, and a
+namespace that overlaps one another publisher owns. `dev.getudon` belongs to the `getudon`
+publisher, which publishes Udon's own plugins. The index carries the namespaces, and Udon
+shows a file signed by your key as verified only when its id is inside them.
 
 `plugins/<id>/plugin.json`:
 
@@ -75,7 +83,7 @@ checks that they match the bundle exactly.
    followed by the public key. Keep the private key on your own machine or in a CI secret.
    Anyone who holds it can publish releases under your name.
 2. Open a pull request that adds `publishers/<id>.json` with that key id, today's date in
-   `added`, `"verified": false` and a way to reach you.
+   `added`, `"verified": false`, your namespaces and a way to reach you.
 3. A maintainer contacts you through `contact` to confirm the key is yours before merging.
 
 To add a key, append it to `keys` in a pull request. Never remove or edit a key; revoke it
@@ -127,11 +135,12 @@ the review above. Read the permissions on the consent screen before you install.
 ## Rules
 
 A published release file never changes and never disappears, so its digest keeps naming the
-same bundle. A published key stays listed. A plugin keeps its id and publisher. Only the
+same bundle. A published key stays listed, and so does a namespace. A plugin keeps its id and
+publisher. Only the
 publisher's keys can sign a plugin's releases, so nobody else can ship an update to it.
 
-You can add releases, plugins, publishers, keys and revocations, and edit names, summaries,
-homepages and contacts.
+You can add releases, plugins, publishers, keys, namespaces and revocations, and edit names,
+summaries, homepages and contacts.
 
 ## Revocation
 
@@ -163,6 +172,7 @@ node scripts/verify.mjs --changed-since origin/main
 node scripts/verify.mjs --bundles ./dist      # read bundles from a folder instead
 git fetch origin main
 node scripts/immutability.mjs origin/main
+node --test scripts/                          # the scripts' own tests
 ```
 
 ## The registry key
@@ -171,9 +181,10 @@ node scripts/immutability.mjs origin/main
 `REGISTRY_SIGNING_KEY` secret of the `registry` environment, and `scripts/upload-index.mjs`
 sends it with the `REGISTRY_UPLOAD_TOKEN` secret. Udon accepts an index only when its key id is
 built into the daemon, and the backend checks its own copy of the key list before it stores an
-upload. The serial is the commit count times 1000 plus the days since the last commit, so
-every merge raises it, a re-run of an older commit cannot replace a newer index, and the daily
-rebuild re-signs the index before its 30-day expiry.
+upload. The serial is the issue time in seconds since the Unix epoch, so every build raises
+it, a force-push cannot lower it, and the daily rebuild re-signs the index before its 30-day
+expiry. The job always builds the tip of `main`, so a re-run of an older job signs today's
+tree, never an older one.
 
 To rotate the key, ship an Udon release that trusts both the old and the new key id, add the
 new one to the backend's key list, switch the secret, then drop the old key from both once
