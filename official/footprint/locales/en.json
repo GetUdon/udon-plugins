@@ -1,0 +1,30 @@
+{
+  "name": "VM Footprint",
+  "description": "Adds a Resource use tab to each virtual machine: the memory and disk it was given beside what it takes on your Mac right now.",
+  "tabs": {
+    "usage": "Resource use"
+  },
+  "permissions": {
+    "vmsRead": "Reads each VM’s settings and current use to fill in the Resource use tab."
+  },
+  "view": {
+    "title": "Resource use",
+    "state": "State",
+    "cpus": "Virtual CPUs",
+    "cpu": "CPU use in cores",
+    "memory": "Assigned memory",
+    "resident": "Memory in use on the Mac",
+    "disk": "Disk capacity",
+    "diskUsed": "Disk space on the Mac",
+    "refresh": "Refresh"
+  },
+  "states": {
+    "stopped": "Stopped",
+    "starting": "Starting",
+    "running": "Running",
+    "paused": "Paused",
+    "stopping": "Stopping",
+    "failed": "Failed",
+    "suspended": "Suspended"
+  }
+}

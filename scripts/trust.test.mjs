@@ -111,3 +111,27 @@ test('the index serial is the issue time in seconds, whatever the git history', 
   assert.equal(index.issued, new Date(index.serial * 1000).toISOString().replace('.000Z', 'Z'))
   assert.deepEqual(index.publishers[0].namespaces, ['com.acme'])
 })
+
+test('a key marked test is listed, and the index build refuses it unless told otherwise', () => {
+  const key = newKey()
+  const marked = { keys: [{ key, added: '2026-12-29', test: true }] }
+  assert.deepEqual(problems(tree({ publishers: { acme: marked } })), [])
+  const wrong = problems(tree({ publishers: { acme: { keys: [{ key, added: '2026-12-29', test: false }] } } }))
+  assert.equal(wrong.length, 1)
+  assert.match(wrong[0], /keys\[0\]: set test to true/)
+
+  const root = tree({ publishers: { acme: marked } })
+  cpSync(scripts, join(root, 'scripts'), { recursive: true })
+  const { privateKey } = generateKeyPairSync('ed25519')
+  const build = (extra) =>
+    execFileSync(process.execPath, [join(root, 'scripts/build-index.mjs')], {
+      env: { ...process.env, REGISTRY_ALLOW_TEST_KEYS: '', ...extra, REGISTRY_SIGNING_KEY: privateKey.export({ format: 'pem', type: 'pkcs8' }) },
+      stdio: 'pipe',
+    })
+  assert.throws(() => build({}), (error) => /is a test key/.test(error.stderr.toString()))
+  build({ REGISTRY_ALLOW_TEST_KEYS: '1' })
+  const { index } = JSON.parse(readFileSync(join(root, 'index.json'), 'utf8'))
+  rmSync(root, { recursive: true, force: true })
+  // The index format has no test field; udond and the SDK refuse unknown fields.
+  assert.deepEqual(index.publishers[0].keys, [{ key, added: '2026-12-29' }])
+})

@@ -209,9 +209,10 @@ export function loadTree(root, report) {
     if (!Array.isArray(p.keys) || p.keys.length === 0) fail('list at least one key')
     else for (const [i, k] of p.keys.entries()) {
       const at = `${rel} keys[${i}]`
-      if (!isObject(k) || !onlyFields(at, k, ['key', 'added'], ['key', 'added'], report)) { ok = false; continue }
+      if (!isObject(k) || !onlyFields(at, k, ['key', 'added', 'test'], ['key', 'added'], report)) { ok = false; continue }
       if (!publicKey(k.key)) { report(at, 'use a key id of the form ed25519:<base64url of the 32-byte public key>'); ok = false }
       if (!isDate(k.added)) { report(at, 'set added to a date such as 2026-12-29'); ok = false }
+      if ('test' in k && k.test !== true) { report(at, 'set test to true for a throwaway test key, or leave it out'); ok = false }
       if (keyOwner.has(k.key)) { report(at, `${k.key} is already listed by ${keyOwner.get(k.key)}`); ok = false }
       keyOwner.set(k.key, p.id)
     }
@@ -308,6 +309,10 @@ export function loadTree(root, report) {
   }
   return { publishers, plugins, revoked, keyOwner }
 }
+
+/** The keys marked `"test": true`: throwaway keys that the index build refuses to vouch for. */
+export const testKeys = (tree) =>
+  [...tree.publishers.values()].flatMap((p) => p.keys.filter((k) => k.test === true).map((k) => ({ publisher: p.id, key: k.key })))
 
 /** Why a release is revoked, or undefined. */
 export function revocation(tree, pluginId, version, publisher, key) {

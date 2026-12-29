@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "url": "https://github.com/GetUdon/udon-plugins/releases/download/dev.getudon.headroom-2.0.0/dev.getudon.headroom-2.0.0.udonplugin",
+  "size": 365522,
+  "digest": "sha256:e884d93b2bea0185662aa2205afda0fe5a543f7e44946decfd047a75f88044ae",
+  "published": "2026-12-29T11:56:13Z",
+  "attestation": {
+    "statement": {
+      "v": 1,
+      "kind": "udon-plugin-release",
+      "id": "dev.getudon.headroom",
+      "version": "2.0.0",
+      "digest": "sha256:e884d93b2bea0185662aa2205afda0fe5a543f7e44946decfd047a75f88044ae",
+      "size": 365522,
+      "publisher": "getudon",
+      "key": "ed25519:Z5qbNRCimP6XI2xyJyQztLyE0xyjKDnEEa_-3kP4_WE"
+    },
+    "sig": "OM2YLfYtwHO78kPhWDBxHAoJPD9T3H7UOJ0Y9LqQ3EkfiQQHeQw3YdovJi85KjgOQ99s8tBF-DCYAnxkk-aODA"
+  },
+  "permissions": {},
+  "requirements": {
+    "udon": ">=0.64.0",
+    "runtime": "node>=24"
+  }
+}

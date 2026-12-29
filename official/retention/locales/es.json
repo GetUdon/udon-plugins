@@ -1,0 +1,14 @@
+{
+  "name": "Estimador de retención",
+  "description": "Calcula cuántos días completos de datos caben en un presupuesto de almacenamiento con un crecimiento diario constante.",
+  "pages": {
+    "estimate": "Estimador de retención"
+  },
+  "view": {
+    "intro": "Indica un presupuesto de almacenamiento y cuántos datos añades cada día.",
+    "budget": "Presupuesto de almacenamiento (MiB)",
+    "daily": "Datos añadidos al día (MiB)",
+    "estimate": "Calcular",
+    "result": "Días completos que caben"
+  }
+}

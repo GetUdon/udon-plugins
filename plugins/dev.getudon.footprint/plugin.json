@@ -1,0 +1,7 @@
+{
+  "id": "dev.getudon.footprint",
+  "publisher": "getudon",
+  "name": "VM Footprint",
+  "summary": "Adds a Resource use tab to each virtual machine: the memory and disk it was given beside what it takes on your Mac right now.",
+  "homepage": "https://github.com/GetUdon/udon-plugins/tree/main/official/footprint"
+}

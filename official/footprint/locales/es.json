@@ -1,0 +1,30 @@
+{
+  "name": "VM Footprint",
+  "description": "Añade a cada máquina virtual una pestaña Uso de recursos: la memoria y el disco que tiene asignados junto a lo que ocupa ahora en tu Mac.",
+  "tabs": {
+    "usage": "Uso de recursos"
+  },
+  "permissions": {
+    "vmsRead": "Lee la configuración y el uso actual de cada máquina virtual para rellenar la pestaña Uso de recursos."
+  },
+  "view": {
+    "title": "Uso de recursos",
+    "state": "Estado",
+    "cpus": "CPU virtuales",
+    "cpu": "Uso de CPU en núcleos",
+    "memory": "Memoria asignada",
+    "resident": "Memoria en uso en el Mac",
+    "disk": "Capacidad del disco",
+    "diskUsed": "Espacio en disco en el Mac",
+    "refresh": "Actualizar"
+  },
+  "states": {
+    "stopped": "Detenida",
+    "starting": "Iniciándose",
+    "running": "En ejecución",
+    "paused": "En pausa",
+    "stopping": "Deteniéndose",
+    "failed": "Fallida",
+    "suspended": "Suspendida"
+  }
+}

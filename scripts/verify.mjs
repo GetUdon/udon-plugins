@@ -16,7 +16,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
-import { attestationProblems, bundleManifest, canonical, loadTree, MAX_BUNDLE, revocation, sha256 } from './trust.mjs'
+import { attestationProblems, bundleManifest, canonical, loadTree, MAX_BUNDLE, revocation, sha256, testKeys } from './trust.mjs'
 
 // REGISTRY_TREE points the checks at another checkout, so CI runs the base branch's scripts
 // against a pull request's files.
@@ -83,6 +83,8 @@ async function checkBundle(rel, plugin, release) {
 }
 
 const tree = loadTree(root, report)
+for (const { publisher, key } of testKeys(tree))
+  note(`publishers/${publisher}.json`, `${key} is a test key; the index build refuses it until it is replaced`)
 let checked = 0
 let downloaded = 0
 for (const { plugin, releases } of tree.plugins.values()) {

@@ -1,0 +1,30 @@
+{
+  "name": "VM Footprint",
+  "description": "为每台虚拟机添加“资源占用”标签页：并排显示分配给它的内存和磁盘，以及它此刻在 Mac 上实际占用的资源。",
+  "tabs": {
+    "usage": "资源占用"
+  },
+  "permissions": {
+    "vmsRead": "读取每台虚拟机的设置和当前用量，用来填写“资源占用”标签页。"
+  },
+  "view": {
+    "title": "资源占用",
+    "state": "状态",
+    "cpus": "虚拟 CPU",
+    "cpu": "CPU 用量（核）",
+    "memory": "分配的内存",
+    "resident": "在 Mac 上占用的内存",
+    "disk": "磁盘容量",
+    "diskUsed": "在 Mac 上占用的磁盘空间",
+    "refresh": "刷新"
+  },
+  "states": {
+    "stopped": "已停止",
+    "starting": "正在启动",
+    "running": "正在运行",
+    "paused": "已暂停",
+    "stopping": "正在停止",
+    "failed": "失败",
+    "suspended": "已挂起"
+  }
+}

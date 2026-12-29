@@ -1,0 +1,21 @@
+{
+  "name": "Server Note",
+  "description": "Affiche un court rappel sur une page et un widget du tableau de bord pour tous les utilisateurs de ce Mac.",
+  "pages": {
+    "note": "Server Note"
+  },
+  "widgets": {
+    "note": "Server Note"
+  },
+  "view": {
+    "empty": "Aucun rappel pour l’instant.",
+    "label": "Rappel",
+    "save": "Enregistrer",
+    "saved": "Rappel enregistré.",
+    "readOnly": "Seuls les opérateurs et les administrateurs peuvent modifier le rappel."
+  },
+  "page": {
+    "loading": "Chargement…",
+    "failed": "Impossible de charger le rappel : {{error}}"
+  }
+}

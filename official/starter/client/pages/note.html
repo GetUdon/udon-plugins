@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        font:
+          13px/1.4 -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
+        --ink: light-dark(#1d1d1f, #f5f5f7);
+        --muted: light-dark(#6e6e73, #98989d);
+        --grouped: light-dark(#f2f2f7, #1c1c1e);
+        --field: light-dark(#ffffff, #2c2c2e);
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        color: var(--ink);
+        background: transparent;
+      }
+      main {
+        display: grid;
+        gap: 16px;
+        max-width: 720px;
+      }
+      section {
+        display: grid;
+        gap: 12px;
+        background: var(--grouped);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      #note {
+        margin: 0;
+        font-size: 17px;
+        white-space: pre-wrap;
+      }
+      textarea {
+        font: inherit;
+        color: inherit;
+        background: var(--field);
+        border: 0;
+        border-radius: 8px;
+        padding: 8px;
+        min-height: 80px;
+        resize: vertical;
+      }
+      button {
+        justify-self: start;
+        font: inherit;
+        border: 0;
+        border-radius: 999px;
+        padding: 4px 14px;
+        color: Canvas;
+        background: var(--ink);
+      }
+      [hidden] {
+        display: none;
+      }
+      .muted {
+        color: var(--muted);
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <p id="note"></p>
+      </section>
+      <section id="editor" hidden>
+        <label for="text" id="label" class="muted"></label>
+        <textarea id="text" maxlength="500"></textarea>
+        <button id="save" type="button"></button>
+      </section>
+      <p id="status" class="muted"></p>
+    </main>
+    <script type="module" src="./note.ts"></script>
+  </body>
+</html>

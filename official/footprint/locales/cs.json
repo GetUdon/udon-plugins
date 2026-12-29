@@ -1,0 +1,30 @@
+{
+  "name": "VM Footprint",
+  "description": "Přidá každému virtuálnímu stroji kartu Využití prostředků: přidělenou paměť a disk vedle toho, co stroj právě zabírá na vašem Macu.",
+  "tabs": {
+    "usage": "Využití prostředků"
+  },
+  "permissions": {
+    "vmsRead": "Čte nastavení a aktuální využití každého virtuálního stroje, aby mohl vyplnit kartu Využití prostředků."
+  },
+  "view": {
+    "title": "Využití prostředků",
+    "state": "Stav",
+    "cpus": "Virtuální procesory",
+    "cpu": "Využití procesoru v jádrech",
+    "memory": "Přidělená paměť",
+    "resident": "Paměť využitá na Macu",
+    "disk": "Kapacita disku",
+    "diskUsed": "Místo na disku Macu",
+    "refresh": "Obnovit"
+  },
+  "states": {
+    "stopped": "Zastaveno",
+    "starting": "Spouští se",
+    "running": "Běží",
+    "paused": "Pozastaveno",
+    "stopping": "Zastavuje se",
+    "failed": "Selhalo",
+    "suspended": "Uspáno"
+  }
+}

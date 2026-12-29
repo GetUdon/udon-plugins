@@ -20,6 +20,7 @@ plugins/<id>/plugin.json                a plugin: its publisher, name, summary a
 plugins/<id>/releases/<version>.json    one released version
 revoked.json                            revoked releases, publishers and keys
 scripts/                                the checks CI runs, and the index build
+official/<name>/                        the source of Udon's own plugins
 ```
 
 `publishers/<id>.json`:
@@ -37,6 +38,10 @@ scripts/                                the checks CI runs, and the index build
 
 The `id` is the `publisher` field of your `udon-plugin.json`. The `contact` stays in this
 repository; the index leaves it out.
+
+A key may carry `"test": true`: a throwaway key whose private half sits on a developer's
+machine. `verify.mjs` notes it, and `build-index.mjs` refuses to sign an index that lists one
+unless `REGISTRY_ALLOW_TEST_KEYS=1` is set for a local build. The index leaves the field out.
 
 `namespaces` lists the reverse-DNS prefixes your plugin ids start with: with `com.example`,
 you can publish `com.example.backup` but not `com.other.backup`. Use a domain you control. CI
@@ -161,6 +166,20 @@ permanent; CI fails a pull request that removes one.
 
 If you lose a key or it leaks, open a pull request that revokes it and adds a new one, then
 sign your next release with the new key.
+
+## Udon's own plugins
+
+`official/` holds the source of the plugins the `getudon` publisher ships: `starter`, `headroom`,
+`footprint`, `retention` and `welcome`. Each is a project made with `create-udon-plugin`, and its
+`OVERVIEW.md` says what it does. They depend on `@getudon/plugin` and `@getudon/plugin-cli` from
+npm; until those are published, point both at `packages/plugin-sdk` and `packages/plugin-cli` in
+the Udon repository with `file:` links before `npm install`.
+
+To release one, run `npm test`, `npm run build` and `npm run pack` in its folder, sign the bundle
+with the `getudon` key, upload the `.udonplugin` to a GitHub release of this repository tagged
+`<id>-<version>`, such as `dev.getudon.headroom-2.0.0`, and add the release file with
+`udon-plugin publish --url <link to the asset>`. The packed file is the same on every build of
+the same source and dependencies, so anyone can rebuild it and compare the digest.
 
 ## Run the checks locally
 

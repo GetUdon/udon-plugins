@@ -1,0 +1,11 @@
+{
+  "name": "Web Server Example",
+  "description": "Adds an Nginx welcome page to the App Store. Install it to check that your browser can reach a container on your Mac.",
+  "templates": {
+    "welcome": {
+      "title": "Nginx Welcome",
+      "description": "Serves the Nginx welcome page on port 18081. The page has no sign-in. Remove the container after testing.",
+      "port": "Web"
+    }
+  }
+}

@@ -18,7 +18,7 @@ import { createPrivateKey, sign } from 'node:crypto'
 import { writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { attestationProblems, canonical, keyIdOf, loadTree } from './trust.mjs'
+import { attestationProblems, canonical, keyIdOf, loadTree, testKeys } from './trust.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const DAY = 24 * 60 * 60 * 1000
@@ -46,6 +46,11 @@ const tree = loadTree(root, report)
 for (const { plugin, releases } of tree.plugins.values())
   for (const { rel, release } of releases)
     for (const problem of attestationProblems(tree, plugin, release)) report(rel, problem)
+// A test key's private half sits on a developer's machine, so the real index never vouches for
+// one. REGISTRY_ALLOW_TEST_KEYS=1 builds a local index signed with a test registry key.
+if (process.env.REGISTRY_ALLOW_TEST_KEYS !== '1')
+  for (const { publisher, key } of testKeys(tree))
+    report(`publishers/${publisher}.json`, `${key} is a test key; replace it with the publisher's real key before the index is built`)
 if (problems.length) {
   for (const problem of problems) console.error(`error: ${problem}`)
   console.error(`\n${problems.length} problem${problems.length === 1 ? '' : 's'} found; the index was not built.`)
@@ -62,7 +67,9 @@ const index = {
   serial: now.getTime() / 1000,
   issued: stamp(now),
   expires: stamp(new Date(now.getTime() + 30 * DAY)),
-  publishers: [...tree.publishers.values()].sort(byId).map(({ id, name, verified, namespaces, keys }) => ({ id, name, verified, namespaces, keys })),
+  publishers: [...tree.publishers.values()].sort(byId).map(({ id, name, verified, namespaces, keys }) => ({
+    id, name, verified, namespaces, keys: keys.map(({ key, added }) => ({ key, added })),
+  })),
   plugins: [...tree.plugins.values()].map(({ plugin, releases }) => ({
     ...plugin,
     releases: releases.map(({ release }) => release),

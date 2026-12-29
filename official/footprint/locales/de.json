@@ -1,0 +1,30 @@
+{
+  "name": "VM Footprint",
+  "description": "Fügt jeder virtuellen Maschine den Tab Ressourcen hinzu: zugewiesenen Arbeitsspeicher und Speicherplatz neben dem, was sie gerade auf deinem Mac belegt.",
+  "tabs": {
+    "usage": "Ressourcen"
+  },
+  "permissions": {
+    "vmsRead": "Liest die Einstellungen und die aktuelle Nutzung jeder VM, um den Tab Ressourcen zu füllen."
+  },
+  "view": {
+    "title": "Ressourcen",
+    "state": "Status",
+    "cpus": "Virtuelle CPUs",
+    "cpu": "CPU-Nutzung in Kernen",
+    "memory": "Zugewiesener Arbeitsspeicher",
+    "resident": "Belegter Arbeitsspeicher auf dem Mac",
+    "disk": "Festplattengröße",
+    "diskUsed": "Belegter Speicherplatz auf dem Mac",
+    "refresh": "Aktualisieren"
+  },
+  "states": {
+    "stopped": "Gestoppt",
+    "starting": "Wird gestartet",
+    "running": "Läuft",
+    "paused": "Pausiert",
+    "stopping": "Wird gestoppt",
+    "failed": "Fehlgeschlagen",
+    "suspended": "Suspendiert"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 2,
+  "id": "dev.getudon.headroom",
+  "version": "2.0.0",
+  "publisher": "getudon",
+  "name": "%name%",
+  "description": "%description%",
+  "icon": "assets/icon.svg",
+  "repository": "https://github.com/GetUdon/udon-plugins",
+  "requirements": { "udon": ">=0.64.0", "runtime": "node>=24" },
+  "server": {
+    "entry": "server/index.ts",
+    "activation": "onDemand",
+    "resources": { "memoryMiB": 128, "dataMiB": 1 }
+  },
+  "settings": "shared/settings.ts#settings",
+  "contributes": {
+    "pages": [
+      {
+        "id": "headroom",
+        "title": "%pages.headroom%",
+        "icon": "monitoring",
+        "frame": "client/pages/headroom.html",
+        "view": "headroom",
+        "sidebar": true
+      }
+    ],
+    "widgets": [
+      {
+        "id": "headroom",
+        "title": "%widgets.headroom%",
+        "view": "headroom",
+        "sizes": ["s", "m"],
+        "refresh": { "subscription": "headroomChanged" }
+      }
+    ],
+    "aiTools": [{ "name": "memory_headroom", "tool": "measure", "approval": "auto" }]
+  }
+}

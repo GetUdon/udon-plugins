@@ -1,0 +1,14 @@
+{
+  "name": "Retention Estimator",
+  "description": "Estimates how many full days of data fit in a storage budget at a steady daily growth rate.",
+  "pages": {
+    "estimate": "Retention Estimator"
+  },
+  "view": {
+    "intro": "Enter a storage budget and how much data you add each day.",
+    "budget": "Storage budget (MiB)",
+    "daily": "Data added per day (MiB)",
+    "estimate": "Estimate",
+    "result": "Full days that fit"
+  }
+}

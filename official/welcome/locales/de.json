@@ -1,0 +1,11 @@
+{
+  "name": "Web Server Example",
+  "description": "Fügt dem App Store eine Nginx-Willkommensseite hinzu. Installiere sie, um zu prüfen, ob dein Browser einen Container auf deinem Mac erreicht.",
+  "templates": {
+    "welcome": {
+      "title": "Nginx-Willkommensseite",
+      "description": "Liefert die Nginx-Willkommensseite auf Port 18081 aus. Die Seite hat keine Anmeldung. Entferne den Container nach dem Test.",
+      "port": "Web"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+# Push a tag such as v0.2.0 (matching "version" in udon-plugin.json) to test, build, pack, audit
+# and sign the plugin and attach the .udonplugin bundle and its .sig.json to a GitHub Release for
+# that tag. Signing needs the UDON_PLUGIN_KEY repository secret (the key file from
+# `udon-plugin keys new`); without it the release is unsigned and the registry will not take it.
+# `npm ci` and the npm cache need a committed package-lock.json. Actions are pinned to commits;
+# update the SHA and the version comment together.
+#
+# Two jobs, so the key never meets code it has no reason to trust. `build` runs every
+# dependency's install scripts and your tests, any of which could rewrite node_modules, the
+# udon-plugin command included; it holds no key and hands on only the bundle. `release` starts on
+# a fresh machine, installs the locked dependencies with --ignore-scripts and signs that bundle.
+# The signature still covers whatever `build` produced, so review what your tests and
+# dependencies may do.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check the tag matches udon-plugin.json
+        run: |
+          version=$(node -p "require('./udon-plugin.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match version $version in udon-plugin.json."
+            exit 1
+          fi
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run pack
+      - run: npx udon-plugin audit
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bundle
+          path: ./*.udonplugin
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+      # udon-plugin comes from the lockfile; no install script and no project code runs here.
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bundle
+          path: release
+      - name: Sign the bundle
+        env:
+          UDON_PLUGIN_KEY: ${{ secrets.UDON_PLUGIN_KEY }}
+        run: |
+          if [ -z "$UDON_PLUGIN_KEY" ]; then
+            echo "No UDON_PLUGIN_KEY secret, so this release is unsigned."
+            exit 0
+          fi
+          for bundle in release/*.udonplugin; do npx --no-install udon-plugin sign "$bundle"; done
+      - name: Attach the bundle to a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          gh release create "$GITHUB_REF_NAME" release/*.udonplugin release/*.udonplugin.sig.json --title "$GITHUB_REF_NAME" --generate-notes

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        font:
+          13px/1.4 -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
+        --ink: light-dark(#1d1d1f, #f5f5f7);
+        --muted: light-dark(#6e6e73, #98989d);
+        --grouped: light-dark(#f2f2f7, #1c1c1e);
+        --line: light-dark(#1d1d1f, #f5f5f7);
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        color: var(--ink);
+        background: transparent;
+      }
+      main {
+        display: grid;
+        gap: 16px;
+        max-width: 960px;
+      }
+      section {
+        background: var(--grouped);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      dl {
+        display: flex;
+        gap: 32px;
+        margin: 0 0 12px;
+      }
+      dt {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      dd {
+        margin: 0;
+        font-size: 17px;
+        font-variant-numeric: tabular-nums;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: 96px;
+      }
+      polyline {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 1.5;
+        vector-effect: non-scaling-stroke;
+      }
+      .note {
+        color: var(--muted);
+        margin: 0;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="main" hidden>
+      <section>
+        <h2 id="memory-title"></h2>
+        <dl id="memory-figures"></dl>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" id="memory-chart">
+          <polyline />
+        </svg>
+      </section>
+      <section>
+        <h2 id="cpu-title"></h2>
+        <dl id="cpu-figures"></dl>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" id="cpu-chart">
+          <polyline />
+        </svg>
+      </section>
+      <p id="since" class="note"></p>
+    </main>
+    <p id="status" class="note"></p>
+    <script type="module" src="./headroom.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "id": "dev.getudon.headroom",
+  "publisher": "getudon",
+  "name": "Headroom",
+  "summary": "Shows the memory and CPU your Mac has free, as a dashboard widget and a page with the last hour, and flags memory that drops below a minimum you set.",
+  "homepage": "https://github.com/GetUdon/udon-plugins/tree/main/official/headroom"
+}

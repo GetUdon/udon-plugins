@@ -1,0 +1,11 @@
+{
+  "name": "Web Server Example",
+  "description": "在应用商店中添加一个 Nginx 欢迎页。安装它，检查浏览器能否访问你 Mac 上的容器。",
+  "templates": {
+    "welcome": {
+      "title": "Nginx 欢迎页",
+      "description": "在端口 18081 上提供 Nginx 欢迎页。这个页面无需登录。测试完成后请删除容器。",
+      "port": "网页"
+    }
+  }
+}

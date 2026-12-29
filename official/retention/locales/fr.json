@@ -1,0 +1,14 @@
+{
+  "name": "Estimateur de rétention",
+  "description": "Estime combien de jours complets de données tiennent dans un budget de stockage, à croissance quotidienne constante.",
+  "pages": {
+    "estimate": "Estimateur de rétention"
+  },
+  "view": {
+    "intro": "Saisissez un budget de stockage et la quantité de données ajoutée chaque jour.",
+    "budget": "Budget de stockage (Mio)",
+    "daily": "Données ajoutées par jour (Mio)",
+    "estimate": "Estimer",
+    "result": "Jours complets qui tiennent"
+  }
+}

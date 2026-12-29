@@ -1,0 +1,14 @@
+{
+  "name": "Odhad doby uchování",
+  "description": "Odhadne, kolik celých dní dat se vejde do úložného rozpočtu při stálém denním přírůstku.",
+  "pages": {
+    "estimate": "Odhad doby uchování"
+  },
+  "view": {
+    "intro": "Zadejte úložný rozpočet a kolik dat denně přibude.",
+    "budget": "Úložný rozpočet (MiB)",
+    "daily": "Denní přírůstek dat (MiB)",
+    "estimate": "Odhadnout",
+    "result": "Celé dny, které se vejdou"
+  }
+}

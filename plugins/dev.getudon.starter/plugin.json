@@ -1,0 +1,7 @@
+{
+  "id": "dev.getudon.starter",
+  "publisher": "getudon",
+  "name": "Server Note",
+  "summary": "Puts a short reminder on a dashboard page and widget for everyone on this Mac.",
+  "homepage": "https://github.com/GetUdon/udon-plugins/tree/main/official/starter"
+}

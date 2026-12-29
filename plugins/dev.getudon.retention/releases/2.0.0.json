@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "url": "https://github.com/GetUdon/udon-plugins/releases/download/dev.getudon.retention-2.0.0/dev.getudon.retention-2.0.0.udonplugin",
+  "size": 326826,
+  "digest": "sha256:6c349b87588d5d7c66b101ce98c71eb6a5b7455355529af2118ea621e691445c",
+  "published": "2026-12-29T11:56:14Z",
+  "attestation": {
+    "statement": {
+      "v": 1,
+      "kind": "udon-plugin-release",
+      "id": "dev.getudon.retention",
+      "version": "2.0.0",
+      "digest": "sha256:6c349b87588d5d7c66b101ce98c71eb6a5b7455355529af2118ea621e691445c",
+      "size": 326826,
+      "publisher": "getudon",
+      "key": "ed25519:Z5qbNRCimP6XI2xyJyQztLyE0xyjKDnEEa_-3kP4_WE"
+    },
+    "sig": "800qJ3C0H1XbqELzYvm0QHs-cmgafVpXqDXBjnQaYLGDU4ITiwb6VADkpzjnXn0ZwNJm_t1DqZwXkVlZ4CZhBQ"
+  },
+  "permissions": {},
+  "requirements": {
+    "udon": ">=0.64.0",
+    "runtime": "node>=24"
+  }
+}
