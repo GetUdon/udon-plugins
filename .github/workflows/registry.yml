@@ -1,7 +1,10 @@
 name: Registry
 
 on:
-  pull_request:
+  # A pull request is judged by the base branch's workflow and scripts, run against the pull
+  # request's files checked out under pr/. Nothing from the pull request runs, and no secret or
+  # write token is in reach, so a fork cannot rewrite the checks that judge it.
+  pull_request_target:
   push:
     branches: [main]
   # Re-signs the index daily so it never reaches its 30-day expiry between merges.
@@ -14,13 +17,19 @@ permissions:
 
 jobs:
   check:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request_target'
     runs-on: ubuntu-latest
     env:
       BASE_REF: origin/${{ github.base_ref }}
+      REGISTRY_TREE: pr
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0

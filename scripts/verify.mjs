@@ -13,12 +13,14 @@
 
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { attestationProblems, bundleManifest, canonical, loadTree, MAX_BUNDLE, revocation, sha256 } from './trust.mjs'
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+// REGISTRY_TREE points the checks at another checkout, so CI runs the base branch's scripts
+// against a pull request's files.
+const root = process.env.REGISTRY_TREE ? resolve(process.env.REGISTRY_TREE) : join(dirname(fileURLToPath(import.meta.url)), '..')
 const { values: args } = parseArgs({
   options: { 'changed-since': { type: 'string' }, 'no-download': { type: 'boolean' }, bundles: { type: 'string' } },
 })

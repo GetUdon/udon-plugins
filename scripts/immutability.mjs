@@ -9,11 +9,13 @@
 
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+// REGISTRY_TREE points the checks at another checkout, so CI runs the base branch's scripts
+// against a pull request's files.
+const root = process.env.REGISTRY_TREE ? resolve(process.env.REGISTRY_TREE) : join(dirname(fileURLToPath(import.meta.url)), '..')
 const baseRef = process.argv[2] ?? (process.env.GITHUB_BASE_REF && `origin/${process.env.GITHUB_BASE_REF}`)
 if (!baseRef) {
   console.error('usage: node scripts/immutability.mjs <base-ref>')

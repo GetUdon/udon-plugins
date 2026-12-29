@@ -97,7 +97,9 @@ you tested it.
 
 ## Review
 
-CI runs on every pull request:
+CI runs on every pull request, with the workflow and scripts from `main` reading the pull
+request's files, so a pull request that edits `scripts/` or the workflow is still judged by
+the published checks:
 
 - `scripts/verify.mjs` downloads each new bundle, checks its size, SHA-256 and manifest (id,
   version, publisher, permissions, requirements) against the release file, and checks the
