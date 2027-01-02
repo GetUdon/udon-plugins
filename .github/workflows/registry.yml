@@ -48,7 +48,7 @@ jobs:
           echo "Skipped the audit and the fake-host boot test: they run on @getudon/plugin, which is not on npm yet."
 
   index:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request_target' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: registry
     concurrency:
