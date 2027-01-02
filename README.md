@@ -191,7 +191,7 @@ node scripts/verify.mjs --changed-since origin/main
 node scripts/verify.mjs --bundles ./dist      # read bundles from a folder instead
 git fetch origin main
 node scripts/immutability.mjs origin/main
-node --test scripts/                          # the scripts' own tests
+node --test scripts/*.test.mjs                # the scripts' own tests
 ```
 
 ## The registry key
