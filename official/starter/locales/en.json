@@ -1,0 +1,21 @@
+{
+  "name": "Server Note",
+  "description": "Puts a short reminder on a dashboard page and widget for everyone on this Mac.",
+  "pages": {
+    "note": "Server Note"
+  },
+  "widgets": {
+    "note": "Server Note"
+  },
+  "view": {
+    "empty": "No reminder yet.",
+    "label": "Reminder",
+    "save": "Save",
+    "saved": "Reminder saved.",
+    "readOnly": "Only operators and admins can change the reminder."
+  },
+  "page": {
+    "loading": "Loading…",
+    "failed": "Could not load the reminder: {{error}}"
+  }
+}

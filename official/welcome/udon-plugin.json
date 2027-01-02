@@ -1,0 +1,27 @@
+{
+  "schema": 2,
+  "id": "dev.getudon.welcome",
+  "version": "2.0.0",
+  "publisher": "getudon",
+  "name": "%name%",
+  "description": "%description%",
+  "icon": "assets/icon.svg",
+  "repository": "https://github.com/GetUdon/udon-plugins",
+  "requirements": { "udon": ">=0.64.0" },
+  "contributes": {
+    "catalogTemplates": [
+      {
+        "id": "welcome",
+        "title": "%templates.welcome.title%",
+        "description": "%templates.welcome.description%",
+        "template": {
+          "image": "docker.io/library/nginx:alpine",
+          "command": ["nginx", "-g", "daemon off;"],
+          "ports": [
+            { "container": 80, "host": 18081, "proto": "tcp", "label": "%templates.welcome.port%" }
+          ]
+        }
+      }
+    ]
+  }
+}

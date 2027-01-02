@@ -1,0 +1,34 @@
+{
+  "name": "资源余量",
+  "description": "以仪表板小组件和显示过去一小时的页面，展示 Mac 的可用内存和 CPU，并在可用内存低于你设定的最低值时提示。",
+  "pages": {
+    "headroom": "资源余量"
+  },
+  "widgets": {
+    "headroom": "资源余量"
+  },
+  "view": {
+    "memory": "可用内存",
+    "cpu": "CPU 空闲",
+    "total": "物理内存",
+    "status": "状态",
+    "plenty": "充足",
+    "tight": "偏紧",
+    "low": "不足",
+    "minimum": "最低可用"
+  },
+  "page": {
+    "memory": "可用内存",
+    "cpu": "CPU 空闲",
+    "now": "当前",
+    "lowest": "最低",
+    "average": "平均",
+    "since": "自 {{time}} 起",
+    "loading": "正在加载…",
+    "failed": "无法加载历史记录。"
+  },
+  "settings": {
+    "minimum": "最低可用内存",
+    "minimumNote": "可用内存低于这个百分比时，资源余量将其标为不足。"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Server Note",
+  "description": "在仪表盘的页面和小组件上放一条简短提醒，这台 Mac 上的所有人都能看到。",
+  "pages": {
+    "note": "Server Note"
+  },
+  "widgets": {
+    "note": "Server Note"
+  },
+  "view": {
+    "empty": "还没有提醒。",
+    "label": "提醒",
+    "save": "保存",
+    "saved": "提醒已保存。",
+    "readOnly": "只有操作员和管理员可以修改提醒。"
+  },
+  "page": {
+    "loading": "正在载入…",
+    "failed": "无法载入提醒：{{error}}"
+  }
+}

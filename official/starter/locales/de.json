@@ -1,0 +1,21 @@
+{
+  "name": "Server Note",
+  "description": "Zeigt allen auf diesem Mac eine kurze Erinnerung auf einer Dashboard-Seite und in einem Widget.",
+  "pages": {
+    "note": "Server Note"
+  },
+  "widgets": {
+    "note": "Server Note"
+  },
+  "view": {
+    "empty": "Noch keine Erinnerung.",
+    "label": "Erinnerung",
+    "save": "Speichern",
+    "saved": "Erinnerung gespeichert.",
+    "readOnly": "Nur Operatoren und Admins können die Erinnerung ändern."
+  },
+  "page": {
+    "loading": "Wird geladen …",
+    "failed": "Die Erinnerung konnte nicht geladen werden: {{error}}"
+  }
+}

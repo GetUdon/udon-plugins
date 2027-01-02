@@ -1,0 +1,7 @@
+{
+  "id": "dev.getudon.welcome",
+  "publisher": "getudon",
+  "name": "Web Server Example",
+  "summary": "Adds an Nginx welcome page to the App Store. Install it to check that your browser can reach a container on your Mac.",
+  "homepage": "https://github.com/GetUdon/udon-plugins/tree/main/official/welcome"
+}

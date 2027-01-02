@@ -1,0 +1,34 @@
+{
+  "name": "Reserven",
+  "description": "Zeigt freien Arbeitsspeicher und freie CPU deines Mac als Dashboard-Widget und auf einer Seite mit der letzten Stunde und meldet, wenn der Speicher unter dein Minimum fällt.",
+  "pages": {
+    "headroom": "Reserven"
+  },
+  "widgets": {
+    "headroom": "Reserven"
+  },
+  "view": {
+    "memory": "Verfügbarer Speicher",
+    "cpu": "CPU im Leerlauf",
+    "total": "Installierter Speicher",
+    "status": "Status",
+    "plenty": "Reichlich",
+    "tight": "Knapp",
+    "low": "Niedrig",
+    "minimum": "Mindestens verfügbar"
+  },
+  "page": {
+    "memory": "Verfügbarer Speicher",
+    "cpu": "CPU im Leerlauf",
+    "now": "Jetzt",
+    "lowest": "Tiefstwert",
+    "average": "Durchschnitt",
+    "since": "Seit {{time}}",
+    "loading": "Wird geladen…",
+    "failed": "Der Verlauf konnte nicht geladen werden."
+  },
+  "settings": {
+    "minimum": "Mindestens verfügbarer Speicher",
+    "minimumNote": "Unter diesem Prozentsatz zeigt Reserven den Speicher als niedrig an."
+  }
+}

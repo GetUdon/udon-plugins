@@ -1,0 +1,21 @@
+{
+  "name": "Server Note",
+  "description": "Zobrazí krátkou připomínku na stránce a ve widgetu nástěnky pro všechny uživatele tohoto Macu.",
+  "pages": {
+    "note": "Server Note"
+  },
+  "widgets": {
+    "note": "Server Note"
+  },
+  "view": {
+    "empty": "Zatím tu není žádná připomínka.",
+    "label": "Připomínka",
+    "save": "Uložit",
+    "saved": "Připomínka je uložená.",
+    "readOnly": "Připomínku mohou měnit jen operátoři a správci."
+  },
+  "page": {
+    "loading": "Načítání…",
+    "failed": "Připomínku se nepodařilo načíst: {{error}}"
+  }
+}

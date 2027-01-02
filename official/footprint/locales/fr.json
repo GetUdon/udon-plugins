@@ -1,0 +1,30 @@
+{
+  "name": "VM Footprint",
+  "description": "Ajoute à chaque machine virtuelle un onglet Utilisation des ressources : la mémoire et le disque qui lui sont attribués, à côté de ce qu’elle occupe en ce moment sur votre Mac.",
+  "tabs": {
+    "usage": "Utilisation des ressources"
+  },
+  "permissions": {
+    "vmsRead": "Lit les réglages et l’utilisation actuelle de chaque machine virtuelle pour remplir l’onglet Utilisation des ressources."
+  },
+  "view": {
+    "title": "Utilisation des ressources",
+    "state": "État",
+    "cpus": "Processeurs virtuels",
+    "cpu": "Processeur utilisé, en cœurs",
+    "memory": "Mémoire attribuée",
+    "resident": "Mémoire utilisée sur le Mac",
+    "disk": "Capacité du disque",
+    "diskUsed": "Espace disque sur le Mac",
+    "refresh": "Actualiser"
+  },
+  "states": {
+    "stopped": "Arrêtée",
+    "starting": "Démarrage",
+    "running": "En cours d’exécution",
+    "paused": "En pause",
+    "stopping": "Arrêt en cours",
+    "failed": "En échec",
+    "suspended": "Suspendue"
+  }
+}

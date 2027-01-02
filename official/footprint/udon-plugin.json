@@ -1,0 +1,23 @@
+{
+  "schema": 2,
+  "id": "dev.getudon.footprint",
+  "version": "2.0.0",
+  "publisher": "getudon",
+  "name": "%name%",
+  "description": "%description%",
+  "icon": "assets/icon.svg",
+  "repository": "https://github.com/GetUdon/udon-plugins",
+  "requirements": { "udon": ">=0.64.0", "runtime": "node>=24" },
+  "server": {
+    "entry": "server/index.ts",
+    "activation": "onDemand",
+    "resources": { "memoryMiB": 64, "dataMiB": 1 }
+  },
+  "permissions": {
+    "required": ["vms:read"],
+    "rationale": { "vms:read": "%permissions.vmsRead%" }
+  },
+  "contributes": {
+    "vmTabs": [{ "id": "usage", "title": "%tabs.usage%", "view": "usage", "icon": "monitoring" }]
+  }
+}

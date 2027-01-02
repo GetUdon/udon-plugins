@@ -1,0 +1,34 @@
+{
+  "name": "Marge",
+  "description": "Affiche la mémoire et le processeur libres de votre Mac dans un widget du tableau de bord et sur une page couvrant la dernière heure, et signale quand la mémoire passe sous le minimum que vous fixez.",
+  "pages": {
+    "headroom": "Marge"
+  },
+  "widgets": {
+    "headroom": "Marge"
+  },
+  "view": {
+    "memory": "Mémoire disponible",
+    "cpu": "Processeur inactif",
+    "total": "Mémoire installée",
+    "status": "État",
+    "plenty": "Large",
+    "tight": "Juste",
+    "low": "Faible",
+    "minimum": "Minimum disponible"
+  },
+  "page": {
+    "memory": "Mémoire disponible",
+    "cpu": "Processeur inactif",
+    "now": "Maintenant",
+    "lowest": "Minimum",
+    "average": "Moyenne",
+    "since": "Depuis {{time}}",
+    "loading": "Chargement…",
+    "failed": "Impossible de charger l’historique."
+  },
+  "settings": {
+    "minimum": "Mémoire disponible minimale",
+    "minimumNote": "Sous ce pourcentage, Marge signale la mémoire comme faible."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Aufbewahrungsrechner",
+  "description": "Schätzt, wie viele volle Tage an Daten bei gleichmäßigem täglichem Wachstum in ein Speicherbudget passen.",
+  "pages": {
+    "estimate": "Aufbewahrungsrechner"
+  },
+  "view": {
+    "intro": "Gib ein Speicherbudget ein und wie viele Daten pro Tag dazukommen.",
+    "budget": "Speicherbudget (MiB)",
+    "daily": "Neue Daten pro Tag (MiB)",
+    "estimate": "Schätzen",
+    "result": "Volle Tage, die passen"
+  }
+}

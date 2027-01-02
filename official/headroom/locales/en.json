@@ -1,0 +1,34 @@
+{
+  "name": "Headroom",
+  "description": "Shows the memory and CPU your Mac has free, as a dashboard widget and a page with the last hour, and flags memory that drops below a minimum you set.",
+  "pages": {
+    "headroom": "Headroom"
+  },
+  "widgets": {
+    "headroom": "Headroom"
+  },
+  "view": {
+    "memory": "Memory available",
+    "cpu": "CPU idle",
+    "total": "Installed memory",
+    "status": "Status",
+    "plenty": "Plenty",
+    "tight": "Tight",
+    "low": "Low",
+    "minimum": "Minimum available"
+  },
+  "page": {
+    "memory": "Memory available",
+    "cpu": "CPU idle",
+    "now": "Now",
+    "lowest": "Lowest",
+    "average": "Average",
+    "since": "Since {{time}}",
+    "loading": "Loading…",
+    "failed": "Could not load the history."
+  },
+  "settings": {
+    "minimum": "Minimum memory available",
+    "minimumNote": "Headroom shows memory as low below this percent."
+  }
+}

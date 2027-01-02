@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "url": "https://github.com/GetUdon/udon-plugins/releases/download/dev.getudon.footprint-2.0.0/dev.getudon.footprint-2.0.0.udonplugin",
+  "size": 353209,
+  "digest": "sha256:4470dd8e3f733f228c8ec2ac5d68eb711903961067dc6a9956317e0bd48d7233",
+  "published": "2027-01-02T14:14:50Z",
+  "attestation": {
+    "statement": {
+      "v": 1,
+      "kind": "udon-plugin-release",
+      "id": "dev.getudon.footprint",
+      "version": "2.0.0",
+      "digest": "sha256:4470dd8e3f733f228c8ec2ac5d68eb711903961067dc6a9956317e0bd48d7233",
+      "size": 353209,
+      "publisher": "getudon",
+      "key": "ed25519:5rqlYKV_n-Mr0ypJBdjlKGVtBZeVt68rb0JYs2VHlKM"
+    },
+    "sig": "rc5GIoyBaG6NY0vlvgsrOe7apG8Xg8VKLeHXDxl4So55Db5LWSEc0U8nvosOIvPS3h_7_EO2HwrciZ-JPmu7DQ"
+  },
+  "permissions": {
+    "required": [
+      "vms:read"
+    ],
+    "rationale": {
+      "vms:read": "%permissions.vmsRead%"
+    }
+  },
+  "requirements": {
+    "udon": ">=0.64.0",
+    "runtime": "node>=24"
+  }
+}

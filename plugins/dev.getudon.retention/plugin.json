@@ -1,0 +1,7 @@
+{
+  "id": "dev.getudon.retention",
+  "publisher": "getudon",
+  "name": "Retention Estimator",
+  "summary": "Estimates how many full days of data fit in a storage budget at a steady daily growth rate.",
+  "homepage": "https://github.com/GetUdon/udon-plugins/tree/main/official/retention"
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 2,
+  "id": "dev.getudon.retention",
+  "version": "2.0.0",
+  "publisher": "getudon",
+  "name": "%name%",
+  "description": "%description%",
+  "icon": "assets/icon.svg",
+  "repository": "https://github.com/GetUdon/udon-plugins",
+  "requirements": { "udon": ">=0.64.0", "runtime": "node>=24" },
+  "server": {
+    "entry": "server/index.ts",
+    "activation": "onDemand",
+    "resources": { "memoryMiB": 64, "dataMiB": 1 }
+  },
+  "contributes": {
+    "pages": [
+      {
+        "id": "estimate",
+        "title": "%pages.estimate%",
+        "icon": "storage",
+        "view": "estimate",
+        "sidebar": true
+      }
+    ],
+    "aiTools": [{ "name": "estimate_retention", "tool": "estimate", "approval": "auto" }]
+  }
+}

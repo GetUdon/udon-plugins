@@ -1,0 +1,11 @@
+{
+  "name": "Web Server Example",
+  "description": "Přidá do App Storu uvítací stránku Nginx. Nainstalujte ji a ověřte, že se prohlížeč dostane ke kontejneru na vašem Macu.",
+  "templates": {
+    "welcome": {
+      "title": "Uvítací stránka Nginx",
+      "description": "Zobrazí uvítací stránku Nginx na portu 18081. Stránka nemá přihlášení. Po vyzkoušení kontejner odstraňte.",
+      "port": "Web"
+    }
+  }
+}

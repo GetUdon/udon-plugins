@@ -1,0 +1,77 @@
+name: Registry
+
+on:
+  # A pull request is judged by the base branch's workflow and scripts, run against the pull
+  # request's files checked out under pr/. Nothing from the pull request runs, and no secret or
+  # write token is in reach, so a fork cannot rewrite the checks that judge it.
+  pull_request_target:
+  push:
+    branches: [main]
+  # Re-signs the index daily so it never reaches its 30-day expiry between merges.
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request_target'
+    runs-on: ubuntu-latest
+    env:
+      BASE_REF: origin/${{ github.base_ref }}
+      REGISTRY_TREE: pr
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+      - name: Verify new releases
+        run: node scripts/verify.mjs --changed-since "$BASE_REF"
+      - name: Check that nothing published changed
+        run: node scripts/immutability.mjs "$BASE_REF"
+      - name: Audit and fake-host boot test
+        run: |
+          if npm view @getudon/plugin version >/dev/null 2>&1; then
+            echo "::error::@getudon/plugin is on npm now. Wire udon-plugin audit and the fake-host boot test into this step."
+            exit 1
+          fi
+          echo "Skipped the audit and the fake-host boot test: they run on @getudon/plugin, which is not on npm yet."
+
+  index:
+    if: github.event_name != 'pull_request_target' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: registry
+    concurrency:
+      group: registry-index
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          # The tip of main, not the commit that started the run: the serial is the build time,
+          # so a re-run of an older run must still sign the newest tree and its revocations.
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+      - name: Test the scripts
+        run: node --test scripts/
+      - name: Build and sign the index
+        run: node scripts/build-index.mjs
+        env:
+          REGISTRY_SIGNING_KEY: ${{ secrets.REGISTRY_SIGNING_KEY }}
+      - name: Upload the index
+        run: node scripts/upload-index.mjs
+        env:
+          REGISTRY_UPLOAD_URL: ${{ vars.REGISTRY_UPLOAD_URL || 'https://license.udon.sh/v1/plugins/index' }}
+          REGISTRY_UPLOAD_TOKEN: ${{ secrets.REGISTRY_UPLOAD_TOKEN }}

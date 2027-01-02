@@ -1,0 +1,34 @@
+{
+  "name": "Rezerva",
+  "description": "Ukazuje volnou paměť a procesor vašeho Macu ve widgetu na nástěnce a na stránce s poslední hodinou a upozorní, když paměť klesne pod nastavené minimum.",
+  "pages": {
+    "headroom": "Rezerva"
+  },
+  "widgets": {
+    "headroom": "Rezerva"
+  },
+  "view": {
+    "memory": "Dostupná paměť",
+    "cpu": "Nevyužitý procesor",
+    "total": "Nainstalovaná paměť",
+    "status": "Stav",
+    "plenty": "Dostatek",
+    "tight": "Málo",
+    "low": "Velmi málo",
+    "minimum": "Minimum dostupné paměti"
+  },
+  "page": {
+    "memory": "Dostupná paměť",
+    "cpu": "Nevyužitý procesor",
+    "now": "Teď",
+    "lowest": "Minimum",
+    "average": "Průměr",
+    "since": "Od {{time}}",
+    "loading": "Načítání…",
+    "failed": "Historii se nepodařilo načíst."
+  },
+  "settings": {
+    "minimum": "Minimální dostupná paměť",
+    "minimumNote": "Pod tímto procentem Rezerva hlásí, že paměti je velmi málo."
+  }
+}

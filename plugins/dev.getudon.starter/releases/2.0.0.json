@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "url": "https://github.com/GetUdon/udon-plugins/releases/download/dev.getudon.starter-2.0.0/dev.getudon.starter-2.0.0.udonplugin",
+  "size": 381331,
+  "digest": "sha256:6630bd5d8b72e28543b453ee4d7c89f7c0d9cfdd02fa16a44e805310300b7dd1",
+  "published": "2027-01-02T14:14:46Z",
+  "attestation": {
+    "statement": {
+      "v": 1,
+      "kind": "udon-plugin-release",
+      "id": "dev.getudon.starter",
+      "version": "2.0.0",
+      "digest": "sha256:6630bd5d8b72e28543b453ee4d7c89f7c0d9cfdd02fa16a44e805310300b7dd1",
+      "size": 381331,
+      "publisher": "getudon",
+      "key": "ed25519:5rqlYKV_n-Mr0ypJBdjlKGVtBZeVt68rb0JYs2VHlKM"
+    },
+    "sig": "2kbBjRllbzSPB1fAp4FfyCervCZLTlT7ZeN4FKd5fLbUfQDb7cUPpND2PQzgIBgrO4Dr9W_Hcw6gMgTzAYRJDA"
+  },
+  "permissions": {},
+  "requirements": {
+    "udon": ">=0.64.0",
+    "runtime": "node>=24"
+  }
+}

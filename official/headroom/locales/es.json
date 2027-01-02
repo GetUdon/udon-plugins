@@ -1,0 +1,34 @@
+{
+  "name": "Margen",
+  "description": "Muestra la memoria y la CPU libres de tu Mac en un widget del panel y en una página con la última hora, y avisa cuando la memoria baja del mínimo que fijes.",
+  "pages": {
+    "headroom": "Margen"
+  },
+  "widgets": {
+    "headroom": "Margen"
+  },
+  "view": {
+    "memory": "Memoria disponible",
+    "cpu": "CPU inactiva",
+    "total": "Memoria instalada",
+    "status": "Estado",
+    "plenty": "De sobra",
+    "tight": "Justa",
+    "low": "Baja",
+    "minimum": "Mínimo disponible"
+  },
+  "page": {
+    "memory": "Memoria disponible",
+    "cpu": "CPU inactiva",
+    "now": "Ahora",
+    "lowest": "Mínimo",
+    "average": "Media",
+    "since": "Desde las {{time}}",
+    "loading": "Cargando…",
+    "failed": "No se pudo cargar el historial."
+  },
+  "settings": {
+    "minimum": "Memoria mínima disponible",
+    "minimumNote": "Por debajo de este porcentaje, Margen marca la memoria como baja."
+  }
+}

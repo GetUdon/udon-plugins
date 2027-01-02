@@ -1,0 +1,21 @@
+{
+  "name": "Server Note",
+  "description": "Pone un recordatorio breve en una página y un widget del panel para todos en este Mac.",
+  "pages": {
+    "note": "Server Note"
+  },
+  "widgets": {
+    "note": "Server Note"
+  },
+  "view": {
+    "empty": "Todavía no hay ningún recordatorio.",
+    "label": "Recordatorio",
+    "save": "Guardar",
+    "saved": "Recordatorio guardado.",
+    "readOnly": "Solo los operadores y los administradores pueden cambiar el recordatorio."
+  },
+  "page": {
+    "loading": "Cargando…",
+    "failed": "No se pudo cargar el recordatorio: {{error}}"
+  }
+}
