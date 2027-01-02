@@ -3,7 +3,7 @@
   "url": "https://github.com/GetUdon/udon-plugins/releases/download/dev.getudon.welcome-2.0.0/dev.getudon.welcome-2.0.0.udonplugin",
   "size": 2163,
   "digest": "sha256:2996e21ea4e7b9ea96a6002492da7d945b6f62baef34ec2ddd8f031b376c09c7",
-  "published": "2026-12-29T11:56:14Z",
+  "published": "2027-01-02T14:14:54Z",
   "attestation": {
     "statement": {
       "v": 1,
@@ -13,9 +13,9 @@
       "digest": "sha256:2996e21ea4e7b9ea96a6002492da7d945b6f62baef34ec2ddd8f031b376c09c7",
       "size": 2163,
       "publisher": "getudon",
-      "key": "ed25519:Z5qbNRCimP6XI2xyJyQztLyE0xyjKDnEEa_-3kP4_WE"
+      "key": "ed25519:5rqlYKV_n-Mr0ypJBdjlKGVtBZeVt68rb0JYs2VHlKM"
     },
-    "sig": "ZqntLSu4qSc3bFQwaLV9589OTt__wq2H85umWDVBTL__c3plJtJz6rpRZb2JdPJtmTI7drAsLqq4zQP8gJM-BQ"
+    "sig": "TOWlgBwBGKYcf2KFRf8_NMMNK7CfTJxU1JeiRfUEJYfDLy2a8gXw491TlUU3Ubsay1Ye51c6wDTVS040L5P_Bg"
   },
   "permissions": {},
   "requirements": {

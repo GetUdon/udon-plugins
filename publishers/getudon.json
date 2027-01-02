@@ -3,6 +3,6 @@
   "name": "Udon",
   "verified": true,
   "namespaces": ["dev.getudon"],
-  "keys": [{ "key": "ed25519:Z5qbNRCimP6XI2xyJyQztLyE0xyjKDnEEa_-3kP4_WE", "added": "2026-12-29", "test": true }],
+  "keys": [{ "key": "ed25519:5rqlYKV_n-Mr0ypJBdjlKGVtBZeVt68rb0JYs2VHlKM", "added": "2027-01-02" }],
   "contact": "https://udon.sh"
 }
