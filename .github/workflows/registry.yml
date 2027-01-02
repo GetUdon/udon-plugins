@@ -65,7 +65,7 @@ jobs:
         with:
           node-version: 24
       - name: Test the scripts
-        run: node --test scripts/
+        run: node --test scripts/*.test.mjs
       - name: Build and sign the index
         run: node scripts/build-index.mjs
         env:
